@@ -34,6 +34,7 @@ import java.nio.file.Path
 class VelocityMan10Manager {
 
     companion object {
+        lateinit var plugin: VelocityMan10Manager
         lateinit var proxy: ProxyServer
         lateinit var dataDirectory: Path
         lateinit var logger: Logger
@@ -104,6 +105,7 @@ class VelocityMan10Manager {
 
     @Inject
     constructor(proxy: ProxyServer, logger: Logger, @DataDirectory dataDirectory: Path) {
+        Companion.plugin = this
         Companion.proxy = proxy
         Companion.logger = logger
         Companion.dataDirectory = dataDirectory

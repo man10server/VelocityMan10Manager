@@ -9,6 +9,7 @@ import com.velocitypowered.api.event.connection.DisconnectEvent
 import com.velocitypowered.api.event.connection.LoginEvent
 import com.velocitypowered.api.event.connection.PostLoginEvent
 import com.velocitypowered.api.event.player.PlayerChatEvent
+import com.velocitypowered.api.event.player.ServerPostConnectEvent
 import com.velocitypowered.api.event.player.ServerPreConnectEvent
 import com.velocitypowered.api.proxy.Player
 import net.kyori.adventure.text.Component
@@ -217,6 +218,14 @@ class PlayerListener {
         }
     }
 
+    @Subscribe
+    fun onPlayerConnectedServer(e: ServerPostConnectEvent) {
+        val player = e.player
+        if (Database.playerDataCache[player.uniqueId] != null) return
+
+        AuthProvider.showAuthenticationTitleLater(player)
+    }
+
     @Suppress("DEPRECATION")
     @Subscribe
     fun onPlayerChat(e: PlayerChatEvent): EventTask? {
@@ -237,6 +246,7 @@ class PlayerListener {
                 return null
             }
 
+            player.clearTitle()
             player.sendMessage(
                 VelocityMan10Manager.miniMessage(
                     messageConfig.authenticationSuccessMessage
