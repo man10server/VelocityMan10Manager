@@ -110,8 +110,8 @@ class PlayerListener {
             config.discordLoginMessage.applyPlaceholders(nameMap)
         )
 
+        // Unauthenticated players get the code on ServerPreConnectEvent, which always follows
         if (data == null) {
-            AuthProvider.showAuthenticationMessage(player)
             return
         }
 
