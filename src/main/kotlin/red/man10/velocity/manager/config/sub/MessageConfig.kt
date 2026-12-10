@@ -9,8 +9,8 @@ class MessageConfig: AbstractConfig() {
     var failedToConnectServerMessage = "<red><bold>サーバーに接続できませんでした しばらくしてから再度お試しください"
 
     var authenticationMessage = "<white><bold>この数字をチャットに入力してください => <green><bold>%code%"
-    var authenticationTitle = "<#E31717><bold>%code%"
-    var authenticationSubtitle = "<#1E74C9><bold>↑チャットに数字を入れよう！↑"
+    var authenticationTitle = "<#FA3232><bold>%code%"
+    var authenticationSubtitle = "<#3388E0><bold>↑チャットに数字を入れよう！↑"
     var authenticationSuccessMessage = """
         <green><bold>認証できました！(Authentication Success!)
         <green><bold>ようこそman10サーバーへ！
