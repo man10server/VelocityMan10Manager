@@ -173,6 +173,7 @@ class PlayerListener {
         )
 
         Database.playerDataCache.remove(player.uniqueId)
+        AuthProvider.codeMap.remove(player.uniqueId)
     }
 
     @Subscribe

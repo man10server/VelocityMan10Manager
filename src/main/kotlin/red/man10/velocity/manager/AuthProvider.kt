@@ -7,6 +7,7 @@ import red.man10.velocity.manager.config.Config
 import red.man10.velocity.manager.config.sub.MessageConfig
 import java.time.Duration
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.random.Random
 
 object AuthProvider {
@@ -18,7 +19,7 @@ object AuthProvider {
         Duration.ofSeconds(1)
     )
 
-    val codeMap = HashMap<UUID, String>()
+    val codeMap = ConcurrentHashMap<UUID, String>()
 
     fun showAuthenticationMessage(p: Player) {
 
@@ -56,12 +57,8 @@ object AuthProvider {
         ))
     }
 
+    // Removes the code in the same step as the match so that two chat messages arriving at once cannot both pass
     fun verifyCode(p: Player, input: String): Boolean {
-        val code = codeMap[p.uniqueId] ?: return false
-        if (code == input) {
-            codeMap.remove(p.uniqueId)
-            return true
-        }
-        return false
+        return codeMap.remove(p.uniqueId, input)
     }
 }
